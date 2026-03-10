@@ -1,0 +1,2 @@
+[functions.send-repair-receipt]
+verify_jwt = false

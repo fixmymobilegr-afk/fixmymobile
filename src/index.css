@@ -1,0 +1,86 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* FixMyMobile Design System - Pure Dark Mode */
+
+@layer base {
+  :root {
+    /* Dark Mode Only - Brand Identity Colors */
+    --background: 240 10% 4%;         /* #0A0B0D - Very dark background */
+    --foreground: 0 0% 98%;           /* #FAFAFA - Light text */
+
+    --card: 240 10% 8%;               /* #14151A - Dark card */
+    --card-foreground: 0 0% 98%;
+
+    --popover: 240 10% 8%;
+    --popover-foreground: 0 0% 98%;
+
+    --primary: 187 100% 50%;          /* #00BFFF - Cyan (signature color) */
+    --primary-foreground: 240 10% 4%; /* Dark text on cyan */
+
+    --secondary: 174 100% 35%;        /* #00B3A0 - Turquoise (signature color) */
+    --secondary-foreground: 0 0% 98%;
+
+    --muted: 240 10% 15%;             /* #25262B - Dark muted */
+    --muted-foreground: 240 5% 65%;   /* #A1A5AA - Light grey */
+
+    --accent: 174 100% 35%;
+    --accent-foreground: 0 0% 98%;
+
+    --destructive: 0 62% 30%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 240 10% 20%;            /* #323338 - Dark border */
+    --input: 240 10% 20%;
+    --ring: 187 100% 50%;
+
+    --radius: 0.75rem;
+
+    /* Custom FixMyMobile colors */
+    --cyan: 187 100% 50%;
+    --turquoise: 174 100% 35%;
+    --glow-cyan: 187 100% 50%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+  }
+}
+
+@layer utilities {
+  .text-gradient {
+    @apply bg-gradient-to-r from-cyan to-turquoise bg-clip-text text-transparent;
+  }
+
+  .glow-cyan {
+    box-shadow: 0 0 20px hsl(var(--cyan) / 0.3), 0 0 40px hsl(var(--cyan) / 0.1);
+  }
+
+  .glow-cyan-sm {
+    box-shadow: 0 0 10px hsl(var(--cyan) / 0.2);
+  }
+
+  .bg-gradient-dark {
+    @apply bg-gradient-to-br from-background via-card to-background;
+  }
+
+  .card-glow {
+    @apply transition-all duration-300;
+  }
+
+  .card-glow:hover {
+    box-shadow: 0 0 30px hsl(var(--cyan) / 0.15), 0 0 60px hsl(var(--cyan) / 0.05);
+    border-color: hsl(var(--cyan) / 0.3);
+  }
+}
