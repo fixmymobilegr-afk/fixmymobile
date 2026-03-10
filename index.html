@@ -142,18 +142,14 @@
 
   <body>
   <!-- Netlify Forms - Hidden Static Form -->
-  <form 
-    name="contact-fixmymobile" 
-    netlify 
-    netlify-honeypot="bot-field" 
-    hidden
-  >
-    <input type="text" name="name" />
-    <input type="tel" name="phone" />
-    <input type="text" name="device" />
-    <textarea name="issue"></textarea>
-    <input type="checkbox" name="acceptTerms" />
-  </form>
+  <form name="contact-fixmymobile" netlify netlify-honeypot="bot-field" hidden>
+  <input type="text" name="name" />
+  <input type="tel" name="phone" />
+  <input type="text" name="device" />
+  <textarea name="issue"></textarea>
+  <input type="checkbox" name="acceptTerms" />
+  <input name="bot-field" />  <!-- ← αυτό λείπει -->
+</form>
 
   <div id="root"></div>
   <script type="module" src="/src/main.tsx"></script>
